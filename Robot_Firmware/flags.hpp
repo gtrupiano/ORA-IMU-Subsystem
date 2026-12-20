@@ -6,7 +6,6 @@ Description:
 #ifndef FLAGS_HPP
 #define FLAGS_HPP
 
-
 /****************************************************************
 *   INCLUDES
 ****************************************************************/
@@ -22,12 +21,16 @@ Description:
 *   Defines
 *******************************/
 
+// Conditional compilation flags
+
 // Set to 1 if printing data is wanted or features only needed for debugging
-#define DEBUG 0
+#define DEBUG 1
 
-#define IMU_PRINT_ACCEL 1
-#define IMU_PRINT_GYRO 1
-#define IMU_PRINT_QUAT 1
+// Set to 1 if local encoder processing is wanted
+#define LOCAL_ENCODER_PROCESSING 0
 
+const bool IMU_PRINT_ACCEL = true;
+const bool IMU_PRINT_GYRO = true;
+const bool IMU_PRINT_QUAT = true;
 
 #endif // FLAGS_HPP

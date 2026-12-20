@@ -9,6 +9,7 @@
 
 #include "ORA_CAN.hpp"
 #include "ORA_IMU.hpp"
+#include "flags.hpp"
 
 /****************************************************************
 *   DEFINES, CONSTANTS
@@ -101,12 +102,15 @@ void canTxMsgs(void)
 {
     // Transmit all TX CAN messages with the proper API data from other ORA_ files
     // NOTE: Some interfaces aren't implemented (commented ones) but I wrote what they might look like just to give examples
-    //txActualSpeed(ORA_Control_Get_Left_Wheel_Speed(), ORA_Control_Get_Right_Wheel_Speed());
     txImuAccelerationMsgs(ORA_IMU_GetAccelerationData());
     txImuGyroscopicMsgs(ORA_IMU_GetGyroscopicData());
     txImuQuaternionMsgs(ORA_IMU_GetQuaternionData());
-    //txEncoderData(ORA_Control_Get_Left_Wheel_Encoder_Ticks(), ORA_Control_Get_Right_Wheel_Encoder_Ticks());
-    //txRobotState(ORA_Control_Get_Auton_State(), ORA_Control_Get_EStop_State()); // Interface not written yet
+    //txRobotState(ORA_Control_Get_Auton_State(), ORA_Control_Get_EStop_State());
+
+    #if(LOCAL_ENCODER_PROCESSING)
+        //txEncoderData(ORA_Control_Get_Left_Wheel_Encoder_Ticks(), ORA_Control_Get_Right_Wheel_Encoder_Ticks());
+        //txActualSpeed(ORA_Control_Get_Left_Wheel_Speed(), ORA_Control_Get_Right_Wheel_Speed());
+    #endif
 }
 
 
@@ -174,7 +178,7 @@ void canRxMsgs(void)
             case TARGET_WHEEL_SPEED_CAN_ID:
                 rxTargetSpeed(&rxMsg);
                 break;
-            case ROBOT_STATE_MICRO:
+            case ROBOT_STATE_MICRO_CAN_ID:
                 rxRobotState(&rxMsg);
                 break;
             default:
@@ -368,7 +372,7 @@ void txRobotState(uint8_t autonState, uint8_t estopState)
     txMsg.robotStateROS.padding[5] = 0;
     
     // Transmit the populated message with its corresponding message ID
-    CAN_Driver_SendMsg(ROBOT_STATE_ROS, MAX_BYTES_OF_DATA_IN_MSG, &txMsg.rawData[0]);
+    CAN_Driver_SendMsg(ROBOT_STATE_ROS_CAN_ID, MAX_BYTES_OF_DATA_IN_MSG, &txMsg.rawData[0]);
 }
 
 
@@ -391,8 +395,10 @@ void rxTargetSpeed(CAN_Msg_t *msg)
 
     // Using the data captured from the received message, interfacing with the proper API to drive wheels
     // NOTE: Interfaces aren't implemented (commented ones) but I wrote what they might look like just to give examples
-    // ORA_Control_Set_Left_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedLeft);
-    // ORA_Control_Set_Right_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedRight);}
+    #if(LOCAL_ENCODER_PROCESSING)
+        // ORA_Control_Set_Left_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedLeft);
+        // ORA_Control_Set_Right_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedRight);
+    #endif
 }
 
 

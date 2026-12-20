@@ -19,11 +19,11 @@ Description:
 ****************************************************************/
 
 /*******************************
-*   Defines
+*   Constants
 *******************************/
 
-#define CAN_TASK_PERIOD_MS 20
-#define IMU_TASK_PERIOD_MS 10
+const unsigned long CAN_TASK_PERIOD_MS = 10;
+const unsigned long IMU_TASK_PERIOD_MS = 5;
 
 /*******************************
 *   Enums

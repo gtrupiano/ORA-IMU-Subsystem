@@ -8,24 +8,31 @@
 ****************************************************************/
 
 #include "ORA_IMU.hpp"
+#include "flags.hpp"
 
 /****************************************************************
 *   DEFINES, CONSTANTS
 ****************************************************************/
 
 /*******************************
-*   Defines
+*   Constants
 *******************************/
 
-#define LED_PIN 2
-#define IMU_RST_PIN 1
-#define IMU_INT_PIN 5
-#define IMU_SDA_PIN 8
-#define IMU_SCL_PIN 9
+// Pins 
+const uint8_t IMU_RST_PIN = 13;
+const uint8_t IMU_INT_PIN = 32;
+const uint8_t IMU_SDA_PIN = 21;
+const uint8_t IMU_SCL_PIN = 22;
 
-#define IMU_I2C_ADDRESS 0x4B // Alternative address is 0x4A
+// Initialization Information
+const uint32_t IMU_I2C_CLOCKSPEED_HZ = 400000; // 400kHz
+const uint16_t IMU_I2C_TIMEOUT_US = 50;
+const uint8_t IMU_I2C_ADDRESS = 0x4B; // Alternative address is 0x4A
+const uint8_t IMU_CONNECT_RETRY_NUM = 8;
 
-#define IMU_CONNECT_RETRY_NUM 8
+// Update and Read Information
+const uint8_t IMU_REPORT_REQUEST_RATE_MS = 10;
+const uint8_t IMU_NUM_OF_NEW_DATA_READS = 8;
 
 /****************************************************************
 *   GLOBAL VARIABLES
@@ -93,12 +100,12 @@ void ORA_IMU_Loop(void)
         imuOutputDataConfig();
     }
 
-    // Fetching data from IMU and updating IMU struct
-    updateImuObject();
-
-    #if DEBUG
+    #if(DEBUG)
         printImuData(IMU_PRINT_ACCEL, IMU_PRINT_GYRO, IMU_PRINT_QUAT);
     #endif
+        
+    // Fetching data from IMU and updating IMU struct
+    updateImuObject();
 }
 
 
@@ -148,8 +155,8 @@ bool configureIMU()
 {
     // Configuring communication over I2C
     Wire.begin(IMU_SDA_PIN, IMU_SCL_PIN);
-    Wire.setClock(400000);   // 400 kHz I2C fast mode
-    Wire.setTimeOut(50);     // prevent long I2C blocking/hanging
+    Wire.setClock(IMU_I2C_CLOCKSPEED_HZ);   // 400 kHz I2C fast mode
+    Wire.setTimeOut(IMU_I2C_TIMEOUT_US);     // prevent long I2C blocking/hanging
     
     delay(250);
 
@@ -192,7 +199,7 @@ bool configureIMU()
 void imuOutputDataConfig()
 {
     // Accelerometer data
-    if(bno.enableAccelerometer() == true)
+    if(bno.enableAccelerometer(IMU_REPORT_REQUEST_RATE_MS) == true)
     {
         Serial.println("Accelerometer enabled");
     }
@@ -202,7 +209,7 @@ void imuOutputDataConfig()
     }
 
     // Gyroscopic data
-    if(bno.enableGyro() == true)
+    if(bno.enableGyro(IMU_REPORT_REQUEST_RATE_MS) == true)
     {
         Serial.println("Gyro enabled");
     }
@@ -212,7 +219,7 @@ void imuOutputDataConfig()
     }
 
     // Rotational vector data (used for quaternions)
-    if(bno.enableRotationVector() == true)
+    if(bno.enableRotationVector(IMU_REPORT_REQUEST_RATE_MS) == true)
     {
         Serial.println(("Rotation vector enabled"));
     }
@@ -229,11 +236,19 @@ void imuOutputDataConfig()
 
 void updateImuObject()
 {
-    // Checking whether an event occured
-    if(bno.getSensorEvent() == true)
+    // Obtaining a set amout of new data from the IMU
+    for(uint8_t i = 0; i < IMU_NUM_OF_NEW_DATA_READS; i++)
     {
+        // Exit if there are no new measurements
+        if(!bno.getSensorEvent())
+        {
+            break;
+        }
+        
+        // Since there are measurement present, fetch what the data type currently available is
         uint8_t sensorEvent = bno.getSensorEventID();
 
+        // Depending on the measurement present, storing off the data into the IMU object
         switch(sensorEvent)
         {
             case SENSOR_REPORTID_ACCELEROMETER:
@@ -260,6 +275,7 @@ void updateImuObject()
             break;
         }
 
+        // Storing off the current time a sample was obtained.
         imu.sampleTimeMS = millis();
     }
 }

@@ -1,9 +1,23 @@
+/****************************************************************
+*   File Name  : Robot_Firmware.ino
+*   Description:
+****************************************************************/
+
+/****************************************************************
+*   INCLUDES
+****************************************************************/
+
 #include "ORA_CAN.hpp"
 #include "ORA_IMU.hpp"
 #include "tasks.hpp"
+#include "flags.hpp"
+
+/****************************************************************
+*   LOCAL VARIABLES (declare as static)
+****************************************************************/
 
 // Task initialization for period and current time (initialized to 0 for start)
-Task_t tasks[MAX_NUM_OF_TASKS] = {
+static Task_t tasks[MAX_NUM_OF_TASKS] = {
 //  {period, lastTime} 
     {CAN_TASK_PERIOD_MS, 0},
     {IMU_TASK_PERIOD_MS, 0}
