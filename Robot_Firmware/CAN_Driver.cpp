@@ -181,7 +181,7 @@ bool CAN_Driver_ReceiveMsg(CAN_Msg_t *incomingMsg)
 *   debug information based on the return codes.
 **************************************************/
 
-bool configureMCP(void)
+static bool configureMCP(void)
 {
     // Return code variable for holding codes from the different initialization functions
     MCP2515::ERROR returnCode;

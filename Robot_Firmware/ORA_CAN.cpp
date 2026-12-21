@@ -8,6 +8,7 @@
 ****************************************************************/
 
 #include "ORA_CAN.hpp"
+#include "ORA_Control.hpp"
 #include "ORA_IMU.hpp"
 #include "flags.hpp"
 
@@ -30,24 +31,24 @@
 // CAN Message Handler Functions
 
 // TX
-void canTxMsgs(void);
-void txActualSpeed(float leftWheelSpeed, float rightWheelSpeed);
-void txImuAccelerationMsgs(Vector_t currentAccel);
-void txImuAccelerationDataXY(Vector_t accel);
-void txImuAccelerationDataZ(Vector_t accel);
-void txImuGyroscopicMsgs(Vector_t currentGyro);
-void txImuGyroscopicDataXY(Vector_t gyro);
-void txImuGyroscopicDataZ(Vector_t gyro);
-void txImuQuaternionMsgs(Quaternion_t currentQuat);
-void txImuQuaternionDataWX(Quaternion_t quat);
-void txImuQuaternionDataYZ(Quaternion_t quat);
-void txEncoderData(int32_t leftWheelEncoderTicks, int32_t rightWheelEncoderTicks);
-void txRobotState(uint8_t autonState, uint8_t estopState);
+static void canTxMsgs(void);
+static void txActualSpeed(float leftWheelSpeed, float rightWheelSpeed);
+static void txImuAccelerationMsgs(Vector_t currentAccel);
+static void txImuAccelerationDataXY(Vector_t accel);
+static void txImuAccelerationDataZ(Vector_t accel);
+static void txImuGyroscopicMsgs(Vector_t currentGyro);
+static void txImuGyroscopicDataXY(Vector_t gyro);
+static void txImuGyroscopicDataZ(Vector_t gyro);
+static void txImuQuaternionMsgs(Quaternion_t currentQuat);
+static void txImuQuaternionDataWX(Quaternion_t quat);
+static void txImuQuaternionDataYZ(Quaternion_t quat);
+static void txEncoderData(int32_t leftWheelEncoderTicks, int32_t rightWheelEncoderTicks);
+static void txRobotState(uint8_t estopState, uint8_t autonState);
 
 // RX
-void canRxMsgs(void);
-void rxTargetSpeed(CAN_Msg_t *msg);
-void rxRobotState(CAN_Msg_t *msg);
+static void canRxMsgs(void);
+static void rxTargetSpeed(CAN_Msg_t *msg);
+static void rxRobotState(CAN_Msg_t *msg);
 
 /****************************************************************
 *   GLOBAL FUNCTIONS
@@ -98,16 +99,18 @@ void ORA_CAN_Loop(void)
 *   Description: 
 **************************************************/
 
-void canTxMsgs(void)
+static void canTxMsgs(void)
 {
     // Transmit all TX CAN messages with the proper API data from other ORA_ files
     // NOTE: Some interfaces aren't implemented (commented ones) but I wrote what they might look like just to give examples
     txImuAccelerationMsgs(ORA_IMU_GetAccelerationData());
     txImuGyroscopicMsgs(ORA_IMU_GetGyroscopicData());
     txImuQuaternionMsgs(ORA_IMU_GetQuaternionData());
-    //txRobotState(ORA_Control_Get_Auton_State(), ORA_Control_Get_EStop_State());
 
-    #if(LOCAL_ENCODER_PROCESSING)
+    // Since portions in message are uint8_t but the states are bools, they need to be casted properly (outgoing is bool -> uint8_t)
+    txRobotState((uint8_t)ORA_Control_GetEstopState(), (uint8_t)ORA_Control_GetAutonState());
+
+    #if(MOTOR_CONTROL_PROCESSING)
         //txEncoderData(ORA_Control_Get_Left_Wheel_Encoder_Ticks(), ORA_Control_Get_Right_Wheel_Encoder_Ticks());
         //txActualSpeed(ORA_Control_Get_Left_Wheel_Speed(), ORA_Control_Get_Right_Wheel_Speed());
     #endif
@@ -119,7 +122,7 @@ void canTxMsgs(void)
 *   Description: 
 **************************************************/
 
-void txImuAccelerationMsgs(Vector_t currentAccel)
+static void txImuAccelerationMsgs(Vector_t currentAccel)
 {
     // Handles sending out the 2 part message for IMU acceleration data
     txImuAccelerationDataXY(currentAccel);
@@ -132,7 +135,7 @@ void txImuAccelerationMsgs(Vector_t currentAccel)
 *   Description: 
 **************************************************/
 
-void txImuGyroscopicMsgs(Vector_t currentGyro)
+static void txImuGyroscopicMsgs(Vector_t currentGyro)
 {
     // Handles sending out the 2 part message for IMU gyroscopic data
     txImuGyroscopicDataXY(currentGyro);
@@ -145,7 +148,7 @@ void txImuGyroscopicMsgs(Vector_t currentGyro)
 *   Description: 
 **************************************************/
 
-void txImuQuaternionMsgs(Quaternion_t currentQuat)
+static void txImuQuaternionMsgs(Quaternion_t currentQuat)
 {
     // Handles sending out the 2 part message for IMU quaternion data
     txImuQuaternionDataWX(currentQuat);
@@ -158,7 +161,7 @@ void txImuQuaternionMsgs(Quaternion_t currentQuat)
 *   Description: 
 **************************************************/
 
-void canRxMsgs(void)
+static void canRxMsgs(void)
 {
     // Creating structure to hold incoming CAN message
     CAN_Msg_t rxMsg = {};
@@ -198,7 +201,7 @@ void canRxMsgs(void)
 *   Description: 
 **************************************************/
 
-void txActualSpeed(float leftWheelSpeed, float rightWheelSpeed)
+static void txActualSpeed(float leftWheelSpeed, float rightWheelSpeed)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -217,7 +220,7 @@ void txActualSpeed(float leftWheelSpeed, float rightWheelSpeed)
 *   Description: 
 **************************************************/
 
-void txImuAccelerationDataXY(Vector_t accel)
+static void txImuAccelerationDataXY(Vector_t accel)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -236,7 +239,7 @@ void txImuAccelerationDataXY(Vector_t accel)
 *   Description: 
 **************************************************/
 
-void txImuAccelerationDataZ(Vector_t accel)
+static void txImuAccelerationDataZ(Vector_t accel)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -258,7 +261,7 @@ void txImuAccelerationDataZ(Vector_t accel)
 *   Description: 
 **************************************************/
 
-void txImuGyroscopicDataXY(Vector_t gyro)
+static void txImuGyroscopicDataXY(Vector_t gyro)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -277,7 +280,7 @@ void txImuGyroscopicDataXY(Vector_t gyro)
 *   Description: 
 **************************************************/
 
-void txImuGyroscopicDataZ(Vector_t gyro)
+static void txImuGyroscopicDataZ(Vector_t gyro)
 {    
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -299,7 +302,7 @@ void txImuGyroscopicDataZ(Vector_t gyro)
 *   Description: 
 **************************************************/
 
-void txImuQuaternionDataWX(Quaternion_t quat)
+static void txImuQuaternionDataWX(Quaternion_t quat)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -318,7 +321,7 @@ void txImuQuaternionDataWX(Quaternion_t quat)
 *   Description: 
 **************************************************/
 
-void txImuQuaternionDataYZ(Quaternion_t quat)
+static void txImuQuaternionDataYZ(Quaternion_t quat)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -337,7 +340,7 @@ void txImuQuaternionDataYZ(Quaternion_t quat)
 *   Description: 
 **************************************************/
 
-void txEncoderData(int32_t leftWheelEncoderTicks, int32_t rightWheelEncoderTicks)
+static void txEncoderData(int32_t leftWheelEncoderTicks, int32_t rightWheelEncoderTicks)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -356,7 +359,7 @@ void txEncoderData(int32_t leftWheelEncoderTicks, int32_t rightWheelEncoderTicks
 *   Description: 
 **************************************************/
 
-void txRobotState(uint8_t autonState, uint8_t estopState)
+static void txRobotState(uint8_t estopState, uint8_t autonState)
 {
     // Creating structure to hold data outgoing CAN message
     CAN_Data_t txMsg;
@@ -385,7 +388,7 @@ void txRobotState(uint8_t autonState, uint8_t estopState)
 *   Description: 
 **************************************************/
 
-void rxTargetSpeed(CAN_Msg_t *msg)
+static void rxTargetSpeed(CAN_Msg_t *msg)
 {
     // Creating structure to hold CAN message data representing all CAN messages
     CAN_Data_t rxMsg = {};
@@ -395,7 +398,7 @@ void rxTargetSpeed(CAN_Msg_t *msg)
 
     // Using the data captured from the received message, interfacing with the proper API to drive wheels
     // NOTE: Interfaces aren't implemented (commented ones) but I wrote what they might look like just to give examples
-    #if(LOCAL_ENCODER_PROCESSING)
+    #if(MOTOR_CONTROL_PROCESSING)
         // ORA_Control_Set_Left_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedLeft);
         // ORA_Control_Set_Right_Wheel_Speed(rxMsg.targetWheelSpeeds.targetWheelSpeedRight);
     #endif
@@ -407,7 +410,7 @@ void rxTargetSpeed(CAN_Msg_t *msg)
 *   Description: 
 **************************************************/
 
-void rxRobotState(CAN_Msg_t *msg)
+static void rxRobotState(CAN_Msg_t *msg)
 {
     // Creating structure to hold CAN message data representing all CAN messages
     CAN_Data_t rxMsg = {};
@@ -417,7 +420,7 @@ void rxRobotState(CAN_Msg_t *msg)
 
     // Using the data captured from the received message, interfacing with the proper API to set robot state
     // Controller function calls to set robot state (both Auton and EStop)
-    // NOTE: Interfaces aren't implemented (commented ones) but I wrote what they might look like just to give examples
-    // ORA_Control_Set_Auton_State(rxMsg.robotStateMicro.autonomousState);
-    // ORA_Control_Set_EStop_State(rxMsg.robotStateMicro.estopState);
+    // Since portions in message are uint8_t but the states are bools, they need to be casted properly (incoming is uint8_t -> bool)
+    ORA_Control_SetEstopState((bool)rxMsg.robotStateMicro.estopState);
+    ORA_Control_SetAutonState((bool)rxMsg.robotStateMicro.autonomousState);
 }

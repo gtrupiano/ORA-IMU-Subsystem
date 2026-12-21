@@ -151,7 +151,7 @@ Quaternion_t ORA_IMU_GetQuaternionData(void)
  * Description: 
 **************************************************/
 
-bool configureIMU()
+static bool configureIMU()
 {
     // Configuring communication over I2C
     Wire.begin(IMU_SDA_PIN, IMU_SCL_PIN);
@@ -196,7 +196,7 @@ bool configureIMU()
  * Description: 
 **************************************************/
 
-void imuOutputDataConfig()
+static void imuOutputDataConfig()
 {
     // Accelerometer data
     if(bno.enableAccelerometer(IMU_REPORT_REQUEST_RATE_MS) == true)
@@ -234,7 +234,7 @@ void imuOutputDataConfig()
  * Description: 
 **************************************************/
 
-void updateImuObject()
+static void updateImuObject()
 {
     // Obtaining a set amout of new data from the IMU
     for(uint8_t i = 0; i < IMU_NUM_OF_NEW_DATA_READS; i++)
@@ -286,7 +286,7 @@ void updateImuObject()
  * Description: 
 **************************************************/
 
-void printImuData(bool accel, bool gyro, bool quat)
+static void printImuData(bool accel, bool gyro, bool quat)
     {
     // Printing acceleration data
     if(accel)

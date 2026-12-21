@@ -8,6 +8,7 @@
 ****************************************************************/
 
 #include "ORA_CAN.hpp"
+#include "ORA_Control.hpp"
 #include "ORA_IMU.hpp"
 #include "tasks.hpp"
 #include "flags.hpp"
@@ -17,10 +18,12 @@
 ****************************************************************/
 
 // Task initialization for period and current time (initialized to 0 for start)
-static Task_t tasks[MAX_NUM_OF_TASKS] = {
+static Task_t tasks[MAX_NUM_OF_TASKS] = 
+{
 //  {period, lastTime} 
     {CAN_TASK_PERIOD_MS, 0},
-    {IMU_TASK_PERIOD_MS, 0}
+    {IMU_TASK_PERIOD_MS, 0},
+    {CONTROL_TASK_PERIOD_MS, 0}
 };
 
 
@@ -48,6 +51,16 @@ void setup()
         }
     }
 
+    // Initialize Control
+    if(ORA_Control_Init() == false)
+    {
+        while(1)
+        {
+            Serial.println("Control Initialization Failed");
+            delay(5000);
+        }
+    }
+
     Serial.println("All Initialization Passed");
     
     delay(50);
@@ -55,7 +68,7 @@ void setup()
 
 void loop()
 {
-    // Capture current tie
+    // Capture current time
     unsigned long currentTime = millis();
 
     // If elapsed time is greater than CAN task time, then execute main CAN loop
@@ -76,5 +89,15 @@ void loop()
 
         // Updating time since last IMU loop
         tasks[IMU_TASK].lastTime = currentTime;
+    }
+
+    // If elapsed time is greater than Control task time, then execute main Control loop
+    if((currentTime - tasks[CONTROL_TASK].lastTime) >= tasks[CONTROL_TASK].period)
+    {
+        // Main Control Loop
+        ORA_Control_Loop();
+
+        // Updating time since last Control loop
+        tasks[CONTROL_TASK].lastTime = currentTime;
     }
 }
