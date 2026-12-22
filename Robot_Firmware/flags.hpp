@@ -24,7 +24,7 @@ Description:
 // Conditional compilation flags
 
 // Set to 1 if printing data is wanted or features only needed for debugging
-#define DEBUG 1
+#define DEBUG 0
 
 // Set to 1 if motor control processing is wanted
 #define MOTOR_CONTROL_PROCESSING 0

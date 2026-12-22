@@ -23,8 +23,8 @@ Description:
 *******************************/
 
 const unsigned long CAN_TASK_PERIOD_MS = 10;
-const unsigned long IMU_TASK_PERIOD_MS = 5;
-const unsigned long CONTROL_TASK_PERIOD_MS = 10;
+const unsigned long IMU_TASK_PERIOD_MS = 2; // Keeping fast to allow for short reads more frequently to allow for IMU task to not block schedule for a long time at once
+const unsigned long CONTROL_TASK_PERIOD_MS = 75;
 
 /*******************************
 *   Enums

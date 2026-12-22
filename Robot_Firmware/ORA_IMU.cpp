@@ -20,7 +20,7 @@
 
 // Pins 
 const uint8_t IMU_RST_PIN = 13;
-const uint8_t IMU_INT_PIN = 32;
+const uint8_t IMU_INT_PIN = 32; // Active low
 const uint8_t IMU_SDA_PIN = 21;
 const uint8_t IMU_SCL_PIN = 22;
 
@@ -32,7 +32,7 @@ const uint8_t IMU_CONNECT_RETRY_NUM = 8;
 
 // Update and Read Information
 const uint8_t IMU_REPORT_REQUEST_RATE_MS = 10;
-const uint8_t IMU_NUM_OF_NEW_DATA_READS = 8;
+const uint8_t IMU_NUM_OF_NEW_DATA_READS = 2; // Trying to keep it low while keeping the IMU task high to avoid long continuous blocking of other tasks
 
 /****************************************************************
 *   GLOBAL VARIABLES
@@ -94,7 +94,7 @@ void ORA_IMU_Loop(void)
         Process incoming IMU data to obtain the
         latest acceleration, gyroscope, and quaternion readings.
     */
-    if (bno.wasReset()) 
+    if(bno.wasReset()) 
     {
         Serial.print("Sensor was reset");
         imuOutputDataConfig();
@@ -239,7 +239,14 @@ static void updateImuObject()
     // Obtaining a set amout of new data from the IMU
     for(uint8_t i = 0; i < IMU_NUM_OF_NEW_DATA_READS; i++)
     {
-        // Exit if there are no new measurements
+        // Exits if the interrupt pin isn't active (a measurement is present)
+        // This allows the loop to exit early (interrupt is active low so only ignore if high (no interrupt))
+        if(digitalRead(IMU_INT_PIN) == HIGH)
+        {
+            break;
+        }
+
+        // Exits if there are no new measurements
         if(!bno.getSensorEvent())
         {
             break;
