@@ -10,28 +10,20 @@
 #include "CAN_Driver.hpp"
 
 // Library Includes
-#include <SPI.h>
-#include <mcp2515.h>
+#include "driver/twai.h"
 
 /****************************************************************
 *   DEFINES, CONSTANTS
 ****************************************************************/
 
 // Pin Definitions
-const uint8_t CAN_MOSI_PIN = 23;
-const uint8_t CAN_MISO_PIN = 19;
-const uint8_t CAN_SCK_PIN = 18;
-const uint8_t CAN_CS_PIN = 4;
-const uint8_t CAN_INT_PIN = 13;
+const uint8_t CAN_RX_PIN = 21;
+const uint8_t CAN_TX_PIN = 22;
 
 // CAN Parameters
 const uint16_t MAX_CAN_ID = 0x7FF; // Based on CAN Standard 11 bit identifier limit
-const uint16_t MAX_TX_RESEND_NUM = 8; // Amount of retries TX message will do before exiting
-const uint16_t TX_RESEND_DELAY_US = 100; // Amount of time between TX message resends
-
-// Uses built in enums for valid baud rates and clock frequencies
-const CAN_SPEED BAUD_RATE = CAN_500KBPS;
-const CAN_CLOCK MCP_CLOCK_FREQ = MCP_8MHZ;
+const TickType_t TX_TIMEOUT = 0; // Max number of ticks to wait before failing to queue message for TX
+const TickType_t RX_TIMEOUT = 0; // Max number of ticks to wait for a message in the RX queue
 
 /****************************************************************
 *   GLOBAL VARIABLES
@@ -41,13 +33,11 @@ const CAN_CLOCK MCP_CLOCK_FREQ = MCP_8MHZ;
 *   LOCAL VARIABLES (declare as static)
 ****************************************************************/
 
-static MCP2515 mcp(CAN_CS_PIN);
-
 /****************************************************************
 *   LOCAL FUNCTION PROTOTYPES (declare as static)
 ****************************************************************/
 
-static bool configureMCP(void);
+static bool configureTWAI(void);
 
 /****************************************************************
 *   GLOBAL FUNCTIONS
@@ -60,17 +50,16 @@ static bool configureMCP(void);
 
 bool CAN_Driver_Init(void)
 {
-    // Initialize MCP
-    bool mcpConfigSuccessful = configureMCP();
-    if(mcpConfigSuccessful == false)
+    // Initialize TWAI
+    bool twaiConfigSuccessful = configureTWAI();
+
+    // Checking whether configuration was successful and returning if it's false
+    if(twaiConfigSuccessful == false)
     {
         return false;
     }
 
-    // Additional initialization stuff
-    // Here
-
-    // No initialization failures
+    // No initialization failures so return true
     return true;
 }
 
@@ -89,40 +78,27 @@ bool CAN_Driver_SendMsg(uint32_t msgId, uint8_t dlc, const uint8_t *outgoingMsgD
     }
 
     // Creating library specific frame to interface correctly with library functions
-    struct can_frame libOutgoingMsg = {};
+    twai_message_t libOutgoingMsg = {};
 
     // Converting generic frame to library frame
-    libOutgoingMsg.can_id = msgId;
-    libOutgoingMsg.can_dlc = dlc;
-    memcpy(libOutgoingMsg.data, outgoingMsgData, libOutgoingMsg.can_dlc);
+    libOutgoingMsg.identifier = msgId;
+    libOutgoingMsg.data_length_code = dlc;
+    memcpy(libOutgoingMsg.data, outgoingMsgData, libOutgoingMsg.data_length_code);
 
     // Sending message
     
-    // Trying to send message. If TX buffer is full, wait briefly, then try to send again.
-    MCP2515::ERROR sendMsgStatus = mcp.sendMessage(&libOutgoingMsg);
+    // Send message (Queue message for transmission). If TX buffer is full, wait up to TX_TIMEOUT ticks for available space before claiming no space for TX message
+    esp_err_t sendMsgStatus = twai_transmit(&libOutgoingMsg, TX_TIMEOUT);
 
-    // Try to resend message for MAX_TX_RESEND_NUM times while waiting Xus inbetween each transmit to allow for TX buffer to free up space
-    for(uint8_t txResendNum = 0; txResendNum < MAX_TX_RESEND_NUM; txResendNum++)
+    // Checking whether message could be put in TX queue or not
+    if(sendMsgStatus != ESP_OK)
     {
-        if(sendMsgStatus != MCP2515::ERROR_ALLTXBUSY)
-        {
-            // Since TX buffer has space for message and it will be transmit, exit resend loop
-            break;
-        }
-
-        // Delay for a short period to allow for TX buffer to clear up
-        delayMicroseconds(TX_RESEND_DELAY_US);
-
-        // Try to send message again to see if there is space in TX buffer
-        sendMsgStatus = mcp.sendMessage(&libOutgoingMsg);
-    }
-
-    if(sendMsgStatus != MCP2515::ERROR_OK)
-    {
+        // If this happens often either increase TX_TIMEOUT or implement retry loop like with MCP code.
         Serial.printf("CAN TX Error: ID 0x%3lX, Code %d\r\n", (uint32_t) msgId, (int)sendMsgStatus);
         return false;
     }
 
+    // No errors so message was sent successfully (queued for transmission).
     return true;
 }
 
@@ -141,29 +117,36 @@ bool CAN_Driver_ReceiveMsg(CAN_Msg_t *incomingMsg)
     }
 
     // Creating library specific frame to interface correctly with library functions
-    struct can_frame libIncomingMsg = {};
+    twai_message_t libIncomingMsg = {};
 
     // Receive message
-    MCP2515::ERROR receiveMsgStatus = mcp.readMessage(&libIncomingMsg);
-    if(receiveMsgStatus == MCP2515::ERROR_NOMSG)
+    esp_err_t receiveMsgStatus = twai_receive(&libIncomingMsg, RX_TIMEOUT);
+
+    // Checking receive message error code and handle it appropriatly
+    if(receiveMsgStatus == ESP_ERR_TIMEOUT)
     {
         return false;
     }
-    else if(receiveMsgStatus != MCP2515::ERROR_OK)
+    else if(receiveMsgStatus != ESP_OK)
     {
         Serial.printf("Error receiveing message: Code %d\r\n", (int)receiveMsgStatus);
         return false;
     }
     
     // Checking to see whether received data is valid
-    if(libIncomingMsg.can_id > MAX_CAN_ID || libIncomingMsg.can_dlc > MAX_BYTES_OF_DATA_IN_MSG)
+    bool isMsgExtendedID = libIncomingMsg.extd;
+    bool isMsgRemoteFrame = libIncomingMsg.rtr;
+    bool isIdOutOfRange = libIncomingMsg.identifier > MAX_CAN_ID;
+    bool isPayloadLargerThanMax = libIncomingMsg.data_length_code > MAX_BYTES_OF_DATA_IN_MSG;
+
+    if(isMsgExtendedID || isMsgRemoteFrame || isIdOutOfRange || isPayloadLargerThanMax)
     {
         return false;
     }
 
     // Converting library frame to generic frame
-    incomingMsg->msgId = libIncomingMsg.can_id;
-    incomingMsg->dlc = libIncomingMsg.can_dlc;
+    incomingMsg->msgId = libIncomingMsg.identifier;
+    incomingMsg->dlc = libIncomingMsg.data_length_code;
     memcpy(incomingMsg->data, libIncomingMsg.data, incomingMsg->dlc);
 
     return true;
@@ -175,42 +158,59 @@ bool CAN_Driver_ReceiveMsg(CAN_Msg_t *incomingMsg)
 ****************************************************************/
 
 /**************************************************
-*   Function: configureMCP
-*   Description: Initializes MCP chip using built in
-*   function, captures return codes, and prints
-*   debug information based on the return codes.
+*   Function: configureTWAI
+*   Description: Initializes TWAI CAN controller using
+*   using built in functions, captures return codes,
+*   and prints debug info based on those return codes.
 **************************************************/
 
-static bool configureMCP(void)
+static bool configureTWAI(void)
 {
-    // Return code variable for holding codes from the different initialization functions
-    MCP2515::ERROR returnCode;
+    // Configures CAN pins and sets operating mode
+    twai_general_config_t generalConfig = TWAI_GENERAL_CONFIG_DEFAULT(
+        (gpio_num_t)CAN_TX_PIN,
+        (gpio_num_t)CAN_RX_PIN,
+        TWAI_MODE_NORMAL
+    );
+
+    // Setting the software message queue to a max of 16 to make sure software buffer can hold more than enough messages at once
+    generalConfig.tx_queue_len = 16;
+    generalConfig.rx_queue_len = 16;
     
-    // Resetting MCP
-    returnCode = mcp.reset();
-    if(returnCode != MCP2515::ERROR_OK)
+    // Sets CAN timing bit for 500 kbps
+    twai_timing_config_t timingConfig = TWAI_TIMING_CONFIG_500KBITS();
+
+    // Sets CAN message filter to allow all messages to come through
+    twai_filter_config_t filterConfig = TWAI_FILTER_CONFIG_ACCEPT_ALL();
+    
+    // Initializes CAN controller with proper configurations
+    esp_err_t returnCode = twai_driver_install(
+        &generalConfig,
+        &timingConfig,
+        &filterConfig
+    );
+
+    // Checking ESP error return code to see whether TWAI was initialized correctly
+    if(returnCode != ESP_OK)
     {
-        Serial.printf("MCP Reset Error: Return Code %d\r\n", (int)returnCode);
+        Serial.printf("TWAI CAN Controller Initialization Error: Code %d\r\n", (int)returnCode);
         return false;
     }
 
-    // Setting bitrate on MCP
-    returnCode = mcp.setBitrate(BAUD_RATE, MCP_CLOCK_FREQ);
-    if(returnCode != MCP2515::ERROR_OK)
+    // Starting TWAI CAN controller
+    returnCode = twai_start();
+
+    if(returnCode != ESP_OK)
     {
-        Serial.printf("MCP Set Bitrate Error: Code %d\r\n", (int)returnCode);
+        Serial.printf("TWAI CAN Controller Start Error: Code %d\r\n", (int)returnCode);
+
+        // Uninitializes TWAI CAN controller to allow for proper deallocation of resources
+        twai_driver_uninstall();
+        
         return false;
     }
 
-    // Enabling normal mode on MPC
-    returnCode = mcp.setNormalMode();
-    if(returnCode != MCP2515::ERROR_OK)
-    {
-        Serial.printf("MCP Set Mode Error: Code %d\r\n", (int)returnCode);
-        return false;
-    }
-
-    // If no errors occured then MCP initialized successfully
-    Serial.println("MCP Successfully Initialized");
+    // If no errors occured then CAN Driver initialized successfully
+    Serial.println("TWAI CAN Controller Successfully Initialized");
     return true;
 }

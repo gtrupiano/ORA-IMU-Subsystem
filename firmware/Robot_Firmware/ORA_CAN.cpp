@@ -7,10 +7,10 @@
 *   INCLUDES
 ****************************************************************/
 
+#include "flags.hpp"
 #include "ORA_CAN.hpp"
 #include "ORA_Control.hpp"
 #include "ORA_IMU.hpp"
-#include "flags.hpp"
 
 /****************************************************************
 *   DEFINES, CONSTANTS
@@ -61,7 +61,7 @@ static void rxRobotState(CAN_Msg_t *msg);
 
 bool ORA_CAN_Init(void)
 {
-    // Initialize CAN driver (MCP2515 chip)
+    // Initialize CAN driver
     bool initStatus = CAN_Driver_Init();
 
     // Return true or false depending on status of driver initialization
@@ -174,6 +174,12 @@ static void canRxMsgs(void)
     {
         // Incrementing based on how many messages were received
         rxCount++;
+
+        // If the received message isn't 8 bytes, skip processing message
+        if(rxMsg.dlc != MAX_BYTES_OF_DATA_IN_MSG)
+        {
+            continue;
+        }
 
         // Depending on the message ID in the received CAN message.
         switch(rxMsg.msgId)

@@ -7,11 +7,11 @@
 *   INCLUDES
 ****************************************************************/
 
+#include "flags.hpp"
 #include "ORA_CAN.hpp"
 #include "ORA_Control.hpp"
 #include "ORA_IMU.hpp"
 #include "tasks.hpp"
-#include "flags.hpp"
 
 /****************************************************************
 *   LOCAL VARIABLES (declare as static)

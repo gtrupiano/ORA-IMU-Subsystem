@@ -7,8 +7,8 @@
 *   INCLUDES
 ****************************************************************/
 
-#include "ORA_IMU.hpp"
 #include "flags.hpp"
+#include "ORA_IMU.hpp"
 
 /****************************************************************
 *   DEFINES, CONSTANTS

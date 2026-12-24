@@ -6,11 +6,11 @@ Description:
 #ifndef TASKS_HPP
 #define TASKS_HPP
 
-
 /****************************************************************
 *   INCLUDES
 ****************************************************************/
 
+// Library Includes
 #include <Arduino.h>
 #include <stdint.h>
 

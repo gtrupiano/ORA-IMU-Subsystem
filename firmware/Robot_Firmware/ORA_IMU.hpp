@@ -10,11 +10,12 @@ Description:
 *   INCLUDES
 ****************************************************************/
 
+// Library Includes
 #include <Arduino.h>
 #include <cstring>
+#include "SparkFun_BNO08x_Arduino_Library.h"
 #include <stdint.h>
 #include <Wire.h>
-#include "SparkFun_BNO08x_Arduino_Library.h"
 
 /****************************************************************
 *   DEFINES, CONSTANTS, ENUMS, STRUCTS

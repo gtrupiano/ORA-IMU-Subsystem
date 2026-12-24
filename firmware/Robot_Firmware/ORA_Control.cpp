@@ -7,8 +7,8 @@
 *   INCLUDES
 ****************************************************************/
 
-#include "ORA_Control.hpp"
 #include "GPIO_Driver.hpp"
+#include "ORA_Control.hpp"
 
 /****************************************************************
 *   DEFINES, CONSTANTS
