@@ -17,8 +17,8 @@
 ****************************************************************/
 
 // Pin Definitions
-const uint8_t CAN_RX_PIN = 21;
-const uint8_t CAN_TX_PIN = 22;
+const uint8_t CAN_TX_PIN = 18;
+const uint8_t CAN_RX_PIN = 19;
 
 // CAN Parameters
 const uint16_t MAX_CAN_ID = 0x7FF; // Based on CAN Standard 11 bit identifier limit
