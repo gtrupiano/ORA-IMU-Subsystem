@@ -2306,7 +2306,7 @@
 		)
 		(uuid "21fc8080-e231-445b-8655-800960307ec7")
 	)
-	(text "5V"
+	(text "VIN"
 		(exclude_from_sim no)
 		(at 35.306 66.294 0)
 		(effects
@@ -2984,6 +2984,30 @@
 			)
 		)
 	)
+	(global_label "CAN_TX"
+		(shape input)
+		(at 85.09 62.23 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "22c4ec7f-891f-4c87-8b94-40748d1482b1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 75.271 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "IMU_SCL"
 		(shape input)
 		(at 86.36 29.21 180)
@@ -3021,6 +3045,30 @@
 		(uuid "493ab867-071c-4384-90e2-f3e5d1f7bdee")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 75.4524 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "CAN_RX"
+		(shape input)
+		(at 85.09 64.77 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4b8374b3-daaf-4849-9d0b-e583d0e634dc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.9686 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3152,30 +3200,6 @@
 			)
 		)
 	)
-	(global_label "CAN_TX"
-		(shape input)
-		(at 85.09 69.85 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "71138f2c-67d0-49e3-b73a-4d08278ed854")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 75.271 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "IMU_PS0"
 		(shape input)
 		(at 86.36 46.99 180)
@@ -3213,30 +3237,6 @@
 		(uuid "7385ae2d-eff3-4b83-b01a-e2591daa9cfc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 14.4924 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "CAN_RX"
-		(shape input)
-		(at 85.09 67.31 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8b711d3f-cf50-4888-a260-d3200fb11ba7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.9686 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3695,8 +3695,9 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 85.09 62.23 90)
+		(lib_id "power:GND")
+		(at 85.09 67.31 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3705,9 +3706,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "40f9faf7-f1cc-4bf2-b9e0-fe0ba69a65fb")
-		(property "Reference" "#PWR07"
-			(at 88.9 62.23 0)
+		(uuid "4397b645-a36c-460a-adfe-3940c57ece4b")
+		(property "Reference" "#PWR012"
+			(at 78.74 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3717,19 +3718,19 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
-			(at 81.28 62.2299 90)
+		(property "Value" "GND"
+			(at 81.28 67.3101 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 85.09 62.23 0)
+			(at 85.09 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3740,7 +3741,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 62.23 0)
+			(at 85.09 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3750,8 +3751,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 85.09 62.23 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 85.09 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3762,12 +3763,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fed32dd1-0cdb-4a13-af0f-447dad52e292")
+			(uuid "7735f32d-b6f3-488d-8192-4cccb147cc63")
 		)
 		(instances
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
-					(reference "#PWR07")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -3785,7 +3786,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44c4f11e-fdaa-4eb2-ab09-9dd10945c0fa")
-		(property "Reference" "J5"
+		(property "Reference" "J6"
 			(at 40.64 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3807,7 +3808,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
 			(at 38.1 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3849,7 +3850,7 @@
 		(instances
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
-					(reference "J5")
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -3889,7 +3890,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
 			(at 38.1 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -4054,7 +4055,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7dea92f7-f442-48d1-9fbe-b2e2ed7eb537")
-		(property "Reference" "J6"
+		(property "Reference" "J4"
 			(at 92.71 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4124,7 +4125,7 @@
 		(instances
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
-					(reference "J6")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -4142,7 +4143,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ab102e36-9f71-4022-885f-0e6262142315")
-		(property "Reference" "J4"
+		(property "Reference" "J5"
 			(at 40.64 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4164,7 +4165,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
 			(at 38.1 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4206,7 +4207,87 @@
 		(instances
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
-					(reference "J4")
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 85.09 69.85 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aca6a357-c9e9-4458-9711-a7907774b79b")
+		(property "Reference" "#PWR011"
+			(at 88.9 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 81.28 69.8501 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 85.09 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 85.09 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87df8110-a3ab-4987-9d2d-d1cdea7f7e87")
+		)
+		(instances
+			(project "ESP_IMU_Board"
+				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -4365,85 +4446,6 @@
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
 					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 85.09 64.77 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c9094661-be2c-477a-bd84-b552916e5dd2")
-		(property "Reference" "#PWR08"
-			(at 78.74 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 81.28 64.7699 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 85.09 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 85.09 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 85.09 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "034c2e9e-470e-4075-aa26-2f63b8783ef2")
-		)
-		(instances
-			(project "ESP_IMU_Board"
-				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
-					(reference "#PWR08")
 					(unit 1)
 				)
 			)

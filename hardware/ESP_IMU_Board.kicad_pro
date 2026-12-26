@@ -632,7 +632,7 @@
         "uuid": "67571b82-0d74-4130-bfd0-9d7205fb9048"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR13,H1-4",
     "variants": []
   },
   "sheets": [
