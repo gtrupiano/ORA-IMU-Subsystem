@@ -1726,6 +1726,105 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3.3V"
 			(power global)
 			(pin_numbers
@@ -2236,6 +2335,30 @@
 		)
 	)
 	(rectangle
+		(start 110.49 13.97)
+		(end 147.32 36.83)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "06108d0c-3729-4955-8a61-2913f1de857d")
+	)
+	(rectangle
+		(start 110.49 13.97)
+		(end 142.24 20.32)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "190c1b85-ea39-44b2-b328-1c4734dc990d")
+	)
+	(rectangle
 		(start 13.97 76.2)
 		(end 36.83 82.55)
 		(stroke
@@ -2365,7 +2488,7 @@
 		)
 		(uuid "09796e73-e3be-4849-9bbf-f610dff64c3c")
 	)
-	(text "GPIO36"
+	(text "GPI36"
 		(exclude_from_sim no)
 		(at 35.306 33.274 0)
 		(effects
@@ -2385,7 +2508,7 @@
 		)
 		(uuid "1888211a-9b92-43a1-9c8c-cbccac77c789")
 	)
-	(text "GPIO39"
+	(text "GPI39"
 		(exclude_from_sim no)
 		(at 35.306 35.814 0)
 		(effects
@@ -2465,7 +2588,7 @@
 		)
 		(uuid "37a3ea55-d87a-433c-bb4e-5183d8cf426b")
 	)
-	(text "GPIO34"
+	(text "GPI34"
 		(exclude_from_sim no)
 		(at 35.306 38.354 0)
 		(effects
@@ -2535,7 +2658,7 @@
 		)
 		(uuid "5a163717-4f89-4f9b-b9f0-bb7a81859ea5")
 	)
-	(text "GPIO35"
+	(text "GPI35"
 		(exclude_from_sim no)
 		(at 35.306 40.894 0)
 		(effects
@@ -2685,6 +2808,16 @@
 		)
 		(uuid "b4cb9d68-7b52-4e7d-b7d2-ec5913520ddd")
 	)
+	(text "Mounting Holes"
+		(exclude_from_sim no)
+		(at 126.238 17.272 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "b4f8a684-256c-4089-8f39-d27d2648e46e")
+	)
 	(text "GPIO16"
 		(exclude_from_sim no)
 		(at 44.704 53.594 0)
@@ -2706,8 +2839,12 @@
 		(uuid "f4104b36-b613-464e-9ce5-1c2558eb2c23")
 	)
 	(no_connect
-		(at 26.67 50.8)
-		(uuid "04822b5b-b60b-4d35-86fa-37404aaa0a6c")
+		(at 26.67 35.56)
+		(uuid "082f5408-b5ee-4de0-a32e-6c16ce936b62")
+	)
+	(no_connect
+		(at 26.67 33.02)
+		(uuid "2c8495c3-4bdb-46df-bdc5-ac07ba924303")
 	)
 	(no_connect
 		(at 53.34 60.96)
@@ -2722,12 +2859,12 @@
 		(uuid "51379f0b-c585-4378-a994-6fd3ce6e28b5")
 	)
 	(no_connect
-		(at 53.34 35.56)
-		(uuid "6cc0e757-a034-407d-9263-830352185c4a")
+		(at 26.67 40.64)
+		(uuid "60b1b734-1f06-45dd-b06d-2fb860f747ba")
 	)
 	(no_connect
-		(at 26.67 45.72)
-		(uuid "6dba15a7-8920-4720-a20f-a72f82a4e7b8")
+		(at 53.34 35.56)
+		(uuid "6cc0e757-a034-407d-9263-830352185c4a")
 	)
 	(no_connect
 		(at 53.34 38.1)
@@ -2758,12 +2895,8 @@
 		(uuid "b08613c9-1a49-49f0-a627-170185587fba")
 	)
 	(no_connect
-		(at 26.67 48.26)
-		(uuid "c941943d-12b2-4f1b-894b-350de36d718d")
-	)
-	(no_connect
-		(at 26.67 53.34)
-		(uuid "cda3dba5-02ad-42e3-b49a-44f1951c8f71")
+		(at 26.67 38.1)
+		(uuid "e5930b2f-c821-472a-9ae6-4805e9fbfc2f")
 	)
 	(no_connect
 		(at 53.34 48.26)
@@ -2788,16 +2921,6 @@
 			(type default)
 		)
 		(uuid "03d045a2-4bcb-439d-b250-1300ecb3e417")
-	)
-	(wire
-		(pts
-			(xy 25.4 40.64) (xy 26.67 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06cb2c7f-c775-438d-b496-1ed7a85fe3f3")
 	)
 	(wire
 		(pts
@@ -2828,6 +2951,16 @@
 			(type default)
 		)
 		(uuid "1c27f4ea-2a2f-4249-ad3b-48a66c0863b2")
+	)
+	(wire
+		(pts
+			(xy 25.4 50.8) (xy 26.67 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20013b5c-6b6d-4288-a4f9-b92c976292bc")
 	)
 	(wire
 		(pts
@@ -2881,6 +3014,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 45.72) (xy 26.67 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "447ef1aa-59f4-41ee-907e-31066410fee6")
+	)
+	(wire
+		(pts
 			(xy 86.36 44.45) (xy 87.63 44.45)
 		)
 		(stroke
@@ -2898,6 +3041,16 @@
 			(type default)
 		)
 		(uuid "4b83f2b4-664b-4580-9408-6df65958f798")
+	)
+	(wire
+		(pts
+			(xy 25.4 48.26) (xy 26.67 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b9d03f0-70d3-4c1f-b30b-f9f6ef8d3e21")
 	)
 	(wire
 		(pts
@@ -2961,16 +3114,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 33.02) (xy 26.67 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98219963-94ca-406b-ab81-7fe657e2163e")
-	)
-	(wire
-		(pts
 			(xy 85.09 90.17) (xy 86.36 90.17)
 		)
 		(stroke
@@ -2988,6 +3131,16 @@
 			(type default)
 		)
 		(uuid "ae5c4331-8073-4289-8767-a89a6fec02a3")
+	)
+	(wire
+		(pts
+			(xy 25.4 53.34) (xy 26.67 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2cc008b-df39-489f-9d2a-38bf94947a23")
 	)
 	(wire
 		(pts
@@ -3018,16 +3171,6 @@
 			(type default)
 		)
 		(uuid "b7faf3d6-b8ce-48e0-bd31-6d8b2e9ed342")
-	)
-	(wire
-		(pts
-			(xy 25.4 38.1) (xy 26.67 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b82b822d-d514-43f5-9e77-35f52a752884")
 	)
 	(wire
 		(pts
@@ -3111,16 +3254,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 35.56) (xy 26.67 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb62e265-a161-4bd7-96a5-365959d01b70")
-	)
-	(wire
-		(pts
 			(xy 54.61 66.04) (xy 53.34 66.04)
 		)
 		(stroke
@@ -3152,6 +3285,30 @@
 		(uuid "09224bf1-ab8c-4cfd-8629-681dc48bcad3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.541 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "IMU_PS1"
+		(shape input)
+		(at 25.4 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "224abdaf-0aae-4c33-a5bb-a6c7dad58e15")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 14.3715 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3200,6 +3357,30 @@
 		(uuid "273b7ac9-d04b-43f3-99ec-d9dc2ff4958e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 75.5129 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "IMU_AD0"
+		(shape input)
+		(at 25.4 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2c71d0d0-8f67-403c-9bac-561a926bb40a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 14.4924 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3331,6 +3512,30 @@
 			)
 		)
 	)
+	(global_label "IMU_PS0"
+		(shape input)
+		(at 25.4 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5e6dea2d-7452-4d76-acd8-852e348038a7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 14.3715 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "~{IMU_RST}"
 		(shape input)
 		(at 86.36 41.91 180)
@@ -3403,9 +3608,9 @@
 			)
 		)
 	)
-	(global_label "IMU_AD0"
+	(global_label "~{IMU_CS}"
 		(shape input)
-		(at 25.4 33.02 180)
+		(at 25.4 48.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3413,9 +3618,9 @@
 			)
 			(justify right)
 		)
-		(uuid "7385ae2d-eff3-4b83-b01a-e2591daa9cfc")
+		(uuid "8375d440-a7b5-44c9-be81-b04bb384ee45")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 14.4924 33.02 0)
+			(at 15.581 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3448,30 +3653,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "IMU_PS1"
-		(shape input)
-		(at 25.4 40.64 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8cf2ff51-ed6d-48f2-9e00-deac52b4b992")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 14.3715 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -3536,30 +3717,6 @@
 		(uuid "b022bb79-2014-41a4-aa04-03d41a6d3461")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 23.5033 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "~{IMU_CS}"
-		(shape input)
-		(at 25.4 35.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b1d3e91c-fbf2-4027-9645-c99ec747c799")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 15.581 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3680,30 +3837,6 @@
 		(uuid "e8cfe380-f8d9-4e6c-ac3e-0caa9acf3bc8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 75.3315 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "IMU_PS0"
-		(shape input)
-		(at 25.4 38.1 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e9e23653-6c9f-42fd-8b65-207497a45cdd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 14.3715 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4355,6 +4488,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 118.11 31.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5c8a1bb0-522b-461c-9a53-d0902bd7e7f5")
+		(property "Reference" "H3"
+			(at 120.65 30.4799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MH_BL"
+			(at 120.65 33.0199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_DIN965"
+			(at 118.11 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 118.11 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ESP_IMU_Board"
+				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_01x10_Socket")
 		(at 92.71 34.29 0)
 		(unit 1)
@@ -4460,6 +4669,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 118.11 24.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7592e60b-ffd1-4c61-a432-8189ea1ef563")
+		(property "Reference" "H1"
+			(at 120.65 22.8599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MH_TL"
+			(at 120.65 25.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_DIN965"
+			(at 118.11 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 118.11 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ESP_IMU_Board"
+				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_01x04_Socket")
 		(at 91.44 64.77 0)
 		(unit 1)
@@ -4542,6 +4827,82 @@
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
 					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 133.35 31.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9352009f-5b76-4bb4-8856-eedd09ae501e")
+		(property "Reference" "H4"
+			(at 135.89 30.4799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MH_BR"
+			(at 135.89 33.0199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_DIN965"
+			(at 133.35 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 133.35 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ESP_IMU_Board"
+				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -4863,6 +5224,82 @@
 			(project "ESP_IMU_Board"
 				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
 					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 133.35 24.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bc3f38d8-d696-4c7e-8de7-f51281211214")
+		(property "Reference" "H2"
+			(at 135.89 22.8599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MH_TR"
+			(at 135.89 25.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_DIN965"
+			(at 133.35 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 133.35 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ESP_IMU_Board"
+				(path "/67571b82-0d74-4130-bfd0-9d7205fb9048"
+					(reference "H2")
 					(unit 1)
 				)
 			)
