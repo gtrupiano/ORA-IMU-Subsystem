@@ -4,6 +4,10 @@
 	(generator_version "10.0")
 	(uuid "67571b82-0d74-4130-bfd0-9d7205fb9048")
 	(paper "A4")
+	(title_block
+		(title "ORA IMU Board")
+		(rev "A")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x04_Socket"
 			(pin_names
